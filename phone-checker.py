@@ -39,8 +39,6 @@ for result in results:
     r.headers.update({'X-CSRFToken': csrf_token})
     data = {"email_or_username":result}
     req = r.post("https://www.instagram.com/accounts/account_recovery_send_ajax/",data=data)
-    with open("test.txt", "w") as f:
-        f.write(req.text)
     if req.text.find("We sent an self.email to")>=0:
         print(f"Finded : {result}")
         finded.append(result)
@@ -52,3 +50,4 @@ for result in results:
         finded.append(result)
         
 print(finded)
+
